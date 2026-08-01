@@ -1,0 +1,73 @@
+{
+  "name": "react-request-logger",
+  "version": "0.1.0",
+  "description": "Zero-dependency HTTP request logger for fetch and axios. Logs method, url, request/response bodies, status, and duration.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "keywords": [
+    "http",
+    "request",
+    "logger",
+    "logging",
+    "fetch",
+    "axios",
+    "api",
+    "interceptor",
+    "react"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b",
+    "build:demo": "vite build --outDir dist-demo",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:react": "vite build --config vite.react.config.ts",
+    "build:types": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm run build:lib && npm run build:react && npm run build:types"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "oxlint": "^1.75.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.0"
+  }
+}

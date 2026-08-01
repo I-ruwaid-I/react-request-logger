@@ -1,0 +1,570 @@
+.rql-root {
+  font-family: 'SFMono-Regular', Consolas, ui-monospace, monospace;
+  --bg: #0e1424;
+  --bg-soft: #131a2e;
+  --card: #161d33;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #eef2ff;
+  --text-muted: #9aa4c0;
+  --code-bg: #0a0f1f;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --btn-bg: #1c2540;
+  --btn-hover: #242f52;
+  --accent: #7c6cf6;
+  --accent-2: #22d3ee;
+  --method: #a78bfa;
+  --success: #10b981;
+  --warn: #d97706;
+  --error: #dc2626;
+  --debug: #94a3b8;
+  --info: #3b82f6;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23eef2ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: dark;
+  color: var(--text);
+  width: min(980px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.rql-root[data-theme='light'] {
+  --bg: #f4f5fb;
+  --bg-soft: #eceef7;
+  --card: #ffffff;
+  --line: rgba(15, 23, 42, 0.1);
+  --text: #1e2438;
+  --text-muted: #5b6480;
+  --code-bg: #eef0f8;
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --btn-bg: #e6e9f4;
+  --btn-hover: #d9ddec;
+  --method: #6d5cf0;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%231e2438' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+.rql-root *,
+.rql-root *::before,
+.rql-root *::after {
+  box-sizing: border-box;
+}
+
+.rql-root .console__panel {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  box-shadow: var(--shadow);
+}
+
+.rql-root .console__panel-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 0 10px;
+  position: relative;
+  z-index: 40;
+}
+
+.rql-root .console__title {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.rql-root .console__panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rql-root .console__controls {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.rql-root .console__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.rql-root .console__toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  row-gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rql-root .console__toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.rql-root .console__control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.rql-root .console__dash {
+  color: var(--text-muted);
+}
+
+.rql-root .console__control input[type='date'] {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--btn-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.rql-root .console__control input[type='date']:hover {
+  background-color: var(--btn-hover);
+  transform: translateY(-1px);
+}
+
+.rql-root .console__control input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(1);
+}
+
+.rql-root[data-theme='light'] .console__control input[type='date']::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+.rql-root .console__clear,
+.rql-root .console__export-btn,
+.rql-root .console__select-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.rql-root .console__clear:hover,
+.rql-root .console__export-btn:hover,
+.rql-root .console__select-btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+}
+
+.rql-root .console__export-btn[aria-expanded='true'],
+.rql-root .console__select-btn[aria-expanded='true'] {
+  border-color: var(--accent, #7c6cf6);
+}
+
+.rql-root .console__clear {
+  color: var(--text-muted);
+}
+
+.rql-root .console__dropdown {
+  position: relative;
+  z-index: 30;
+}
+
+.rql-root .console__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.rql-root .console__menu[hidden] {
+  display: none;
+}
+
+.rql-root .console__menu button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.rql-root .console__menu button:hover {
+  background: var(--btn-bg);
+}
+
+.rql-root .console__menu button[aria-current='true'] {
+  background: color-mix(in srgb, var(--accent, #7c6cf6) 14%, transparent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.rql-root .console__logs {
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px 16px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rql-root .console__logs--table {
+  padding-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+  gap: 0;
+}
+
+.rql-root .console__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.rql-root .console__table th {
+  text-align: left;
+  padding: 10px 12px;
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--line);
+}
+
+.rql-root .console__table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.rql-root .console__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rql-root .console__table tbody tr:hover {
+  background: var(--btn-bg);
+}
+
+.rql-root .console__table-row--error td {
+  background: color-mix(in srgb, var(--error) 6%, transparent);
+}
+
+.rql-root .console__table-url {
+  max-width: 340px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.rql-root .console__table-status {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.rql-root .console__table-row--warn .console__table-status {
+  color: var(--warn);
+}
+
+.rql-root .console__table-row--error .console__table-status {
+  color: var(--error);
+}
+
+.rql-root .console__table-time {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rql-root .console__table-actions {
+  white-space: nowrap;
+}
+
+.rql-root .console__view-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--accent, #7c6cf6);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent, #7c6cf6) 16%, var(--btn-bg));
+  color: var(--text);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.rql-root .console__view-btn:hover {
+  background: color-mix(in srgb, var(--accent, #7c6cf6) 30%, var(--btn-bg));
+  border-color: var(--accent, #7c6cf6);
+}
+
+.rql-root .console__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  background: rgba(0, 0, 0, 0.55);
+  overflow-y: auto;
+}
+
+.rql-root[data-theme='light'] .console__modal {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.rql-root .console__modal-card {
+  width: min(760px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.rql-root .console__modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rql-root .console__modal-head h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.rql-root .console__modal-close {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.rql-root .console__modal-close:hover {
+  background: var(--btn-hover);
+}
+
+.rql-root .console__modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-bottom: 16px;
+}
+
+.rql-root .console__modal-card h3 {
+  margin: 16px 0 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.rql-root .console__modal-pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.rql-root .console__empty {
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.rql-root .console__empty p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.rql-root .console__empty p:first-child {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.rql-root .console__empty[hidden] {
+  display: none;
+}
+
+.rql-root .console__pager {
+  width: 100%;
+  padding: 12px 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 13px 13px;
+}
+
+.rql-root .console__pager[hidden] {
+  display: none;
+}
+
+.rql-root .console__pager button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.rql-root .console__pager button:hover:not(:disabled) {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+}
+
+.rql-root .console__pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rql-root .console__pager-label {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  min-width: 180px;
+  text-align: center;
+}
+
+.rql-root .console__row {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.rql-root .console__row--error {
+  border-color: rgba(255, 111, 111, 0.5);
+}
+
+.rql-root .console__row--warn {
+  border-color: rgba(255, 209, 102, 0.45);
+}
+
+.rql-root .console__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rql-root .console__level {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rql-root .console__level--debug {
+  background: color-mix(in srgb, var(--debug) 20%, transparent);
+  color: var(--debug);
+}
+
+.rql-root .console__level--info {
+  background: color-mix(in srgb, var(--info) 20%, transparent);
+  color: var(--info);
+}
+
+.rql-root .console__level--warn {
+  background: color-mix(in srgb, var(--warn) 20%, transparent);
+  color: var(--warn);
+}
+
+.rql-root .console__level--error {
+  background: color-mix(in srgb, var(--error) 20%, transparent);
+  color: var(--error);
+}
+
+.rql-root .console__method {
+  font-weight: 700;
+  color: var(--method);
+}
+
+.rql-root .console__url {
+  flex: 1;
+  min-width: 200px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.rql-root .console__status {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.rql-root .console__row--warn .console__status {
+  color: #d97706;
+}
+
+.rql-root .console__row--error .console__status {
+  color: #dc2626;
+}
+
+.rql-root .console__time {
+  color: var(--text-muted);
+}
+
+.rql-root .console__body {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
